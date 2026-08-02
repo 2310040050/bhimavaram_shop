@@ -67,10 +67,19 @@ def load_user(user_id):
 # =====================================================
 # CREATE DATABASE
 # =====================================================
+import os
 
-with app.app_context():
+if Admin.query.count() == 0:
 
-    db.create_all()
+    admin = Admin(
+        username=os.getenv("ADMIN_USERNAME"),
+        password=generate_password_hash(
+            os.getenv("ADMIN_PASSWORD")
+        )
+    )
+
+    db.session.add(admin)
+    db.session.commit()
  # =====================================================
 # HOME
 # =====================================================
