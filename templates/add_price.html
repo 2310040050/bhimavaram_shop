@@ -1,0 +1,400 @@
+{% extends "dashboard.html" %}
+
+{% block title %}Add Pricing{% endblock %}
+
+{% block content %}
+
+<div class="pricing-page">
+
+    <div class="pricing-container">
+
+        <!-- Header -->
+
+        <div class="pricing-header">
+
+            <div>
+
+                <h1>
+
+                    💰 Add Pricing
+
+                </h1>
+
+                <p>
+
+                    Manage pricing used by the fabrication cost calculator.
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <a href="{{ url_for('manage_prices') }}"
+
+                   class="back-btn">
+
+                    ← Back
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Main Card -->
+
+        <div class="pricing-card">
+
+            <form method="POST"
+
+                  class="pricing-form">
+
+                <!-- =========================== -->
+
+                <div class="pricing-section">
+
+                    <h2>
+
+                        Product Information
+
+                    </h2>
+
+                    <div class="section-line"></div>
+
+                    <div class="pricing-row">
+                        <!-- Product Type -->
+
+<div class="pricing-group">
+
+    <label>
+
+        <i class="fas fa-store"></i>
+
+        Product Type
+
+    </label>
+
+    <select name="product_type" required>
+
+        <option>Main Gate</option>
+
+        <option>Sliding Gate</option>
+
+        <option>Window Grill</option>
+
+        <option>Balcony Railing</option>
+
+        <option>Staircase</option>
+
+        <option>Compound Gate</option>
+
+        <option>Shed</option>
+
+    </select>
+
+</div>
+
+<!-- Material -->
+
+<div class="pricing-group">
+
+    <label>
+
+        <i class="fas fa-industry"></i>
+
+        Material
+
+    </label>
+
+    <select name="material" required>
+
+        <option>MS Iron</option>
+
+        <option>SS304</option>
+
+        <option>SS316</option>
+
+        <option>Aluminium</option>
+
+    </select>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+
+<div class="pricing-row">
+
+    <!-- Material Cost -->
+
+    <div class="pricing-group">
+
+        <label>
+
+            <i class="fas fa-coins"></i>
+
+            Material Cost (₹ / sq.ft)
+
+        </label>
+
+        <input
+
+            type="number"
+
+            step="0.01"
+
+            name="material_cost"
+
+            placeholder="Enter Material Cost"
+
+            required>
+
+    </div>
+
+    <!-- Fabrication Cost -->
+
+    <div class="pricing-group">
+
+        <label>
+
+            <i class="fas fa-hammer"></i>
+
+            Fabrication Cost
+
+        </label>
+
+        <input
+
+            type="number"
+
+            step="0.01"
+
+            name="fabrication_cost"
+
+            placeholder="Enter Fabrication Cost"
+
+            required>
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+
+<div class="pricing-row">
+
+    <!-- Painting Cost -->
+
+    <div class="pricing-group">
+
+        <label>
+
+            <i class="fas fa-paint-roller"></i>
+
+            Painting Cost
+
+        </label>
+
+        <input
+
+            type="number"
+
+            step="0.01"
+
+            name="painting_cost"
+
+            id="painting_cost"
+
+            placeholder="Enter Painting Cost"
+
+            required>
+
+    </div>
+
+    <!-- Installation Cost -->
+
+    <div class="pricing-group">
+
+        <label>
+
+            <i class="fas fa-screwdriver-wrench"></i>
+
+            Installation Cost
+
+        </label>
+
+        <input
+
+            type="number"
+
+            step="0.01"
+
+            name="installation_cost"
+
+            id="installation_cost"
+
+            placeholder="Enter Installation Cost"
+
+            required>
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+
+<div class="pricing-summary">
+
+    <div class="summary-card">
+
+        <span class="summary-title">
+
+            Estimated Base Cost
+
+        </span>
+
+        <h2 id="totalPrice">
+
+            ₹ 0.00
+
+        </h2>
+
+        <small>
+
+            Total = Material + Fabrication + Painting + Installation
+
+        </small>
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+
+<div class="pricing-buttons">
+
+    <a
+
+        href="{{ url_for('manage_prices') }}"
+
+        class="cancel-price-btn">
+
+        <i class="fas fa-arrow-left"></i>
+
+        Cancel
+
+    </a>
+
+    <button
+
+        type="submit"
+
+        class="save-price-btn">
+
+        <i class="fas fa-floppy-disk"></i>
+
+        Save Pricing
+
+    </button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+
+<script>
+
+const inputs=[
+
+'material_cost',
+
+'fabrication_cost',
+
+'painting_cost',
+
+'installation_cost'
+
+];
+
+function updateTotal(){
+
+let total=0;
+
+inputs.forEach(id=>{
+
+const val=parseFloat(document.getElementById(id)?.value)||0;
+
+total+=val;
+
+});
+
+document.getElementById('totalPrice').innerText='₹ '+total.toFixed(2);
+
+}
+
+inputs.forEach(id=>{
+
+document.getElementById(id).addEventListener('input',updateTotal);
+
+});
+
+</script>
+
+
+<!-- ===========================================
+                FLASH MESSAGES
+============================================ -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+<div class="pricing-flash-container">
+
+    {% for category,message in messages %}
+
+    <div class="pricing-flash {{ category }}">
+
+        {% if category=="success" %}
+
+        <i class="fas fa-circle-check"></i>
+
+        {% elif category=="error" %}
+
+        <i class="fas fa-circle-xmark"></i>
+
+        {% elif category=="warning" %}
+
+        <i class="fas fa-triangle-exclamation"></i>
+
+        {% else %}
+
+        <i class="fas fa-circle-info"></i>
+
+        {% endif %}
+
+        <span>{{ message }}</span>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+{% endwith %}
+
+{% endblock %}
+

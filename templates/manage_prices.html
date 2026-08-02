@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Pricing Management</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="price-page">
+
+<div class="price-container">
+
+<div class="price-header">
+
+<div>
+
+<h1>
+
+<i class="fas fa-coins"></i>
+
+Pricing Management
+
+</h1>
+
+<p>
+
+Manage all fabrication pricing from one dashboard.
+
+</p>
+
+</div>
+
+<a href="{{ url_for('add_price') }}"
+
+class="price-add-btn">
+
+<i class="fas fa-plus"></i>
+
+Add New Pricing
+
+</a>
+
+</div>
+
+<div class="price-card">
+
+<div class="price-top">
+
+<h2>
+
+<i class="fas fa-table"></i>
+
+Pricing Records
+
+</h2>
+
+<div class="price-count">
+
+{{ prices|length }}
+
+Records
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+
+<div class="price-toolbar">
+
+    <div class="price-search">
+
+        <i class="fas fa-search"></i>
+
+        <input
+
+            type="text"
+
+            id="priceSearch"
+
+            placeholder="Search by Product or Material...">
+
+    </div>
+
+</div>
+
+<!-- ========================================= -->
+
+<div class="price-table-wrapper">
+
+<table class="premium-price-table">
+
+<thead>
+
+<tr>
+
+<th>
+
+<i class="fas fa-layer-group"></i>
+
+Product
+
+</th>
+
+<th>
+
+<i class="fas fa-industry"></i>
+
+Material
+
+</th>
+
+<th>
+
+<i class="fas fa-coins"></i>
+
+Material Cost
+
+</th>
+
+<th>
+
+<i class="fas fa-hammer"></i>
+
+Fabrication
+
+</th>
+
+<th>
+
+<i class="fas fa-paint-roller"></i>
+
+Painting
+
+</th>
+
+<th>
+
+<i class="fas fa-screwdriver-wrench"></i>
+
+Installation
+
+</th>
+
+<th>
+
+<i class="fas fa-calculator"></i>
+
+Total
+
+</th>
+
+<th>
+
+<i class="fas fa-gear"></i>
+
+Actions
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody id="priceTableBody">
+
+{% for p in prices %}
+
+<tr>
+
+<td>
+
+<div class="product-name">
+
+{{ p.product_type }}
+
+</div>
+
+</td>
+
+<td>
+
+<span class="material-badge">
+
+{{ p.material }}
+
+</span>
+
+</td>
+
+<td>
+
+₹ {{ p.material_cost }}
+
+</td>
+
+<td>
+
+₹ {{ p.fabrication_cost }}
+
+</td>
+
+<td>
+
+₹ {{ p.painting_cost }}
+
+</td>
+
+<td>
+
+₹ {{ p.installation_cost }}
+
+</td>
+
+<td>
+
+<div class="total-price">
+
+₹ {{ p.total_rate }}
+
+</div>
+
+</td>
+
+<td>
+
+<div class="action-buttons">
+
+    <a
+
+href="{{ url_for('edit_price', id=p.id) }}"
+
+class="table-edit-btn">
+
+<i class="fas fa-pen"></i>
+
+Edit
+
+</a>
+
+<a
+
+href="{{ url_for('delete_price', id=p.id) }}"
+
+class="table-delete-btn"
+
+onclick="return confirm('Delete this pricing?')">
+
+<i class="fas fa-trash"></i>
+
+Delete
+
+</a>
+
+</div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+
+<script>
+
+const search=document.getElementById("priceSearch");
+
+search.addEventListener("keyup",function(){
+
+const value=this.value.toLowerCase();
+
+const rows=document.querySelectorAll("#priceTableBody tr");
+
+rows.forEach(row=>{
+
+const text=row.innerText.toLowerCase();
+
+row.style.display=text.includes(value) ? "" : "none";
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

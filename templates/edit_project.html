@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Edit Project</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+<h1>Edit Project</h1>
+
+<form method="POST"
+      enctype="multipart/form-data"
+      class="project-form">
+
+<input type="text"
+name="title"
+value="{{ project.title }}"
+required>
+
+<input type="text"
+name="location"
+value="{{ project.location }}"
+required>
+
+<input type="text"
+name="material"
+value="{{ project.material }}"
+required>
+
+<input type="text"
+name="year"
+value="{{ project.year }}"
+required>
+
+<textarea
+name="description"
+rows="6">{{ project.description }}</textarea>
+
+<h3>Current Images</h3>
+
+{% for img in project.images %}
+
+<img
+src="{{ url_for('static',
+filename='uploads/images/' + img.filename) }}"
+width="180"
+style="margin-bottom:15px; border-radius:10px;">
+
+{% endfor %}
+
+<br>
+
+<label>Replace Images</label>
+
+<input
+type="file"
+name="images"
+multiple
+accept=".jpg,.jpeg,.png,.webp">
+
+<br>
+
+<label>Replace PDF</label>
+
+<input
+type="file"
+name="pdf"
+accept=".pdf">
+
+<br><br>
+
+<button type="submit">
+
+Update Project
+
+</button>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('manage_projects') }}"
+class="back-btn">
+
+← Back
+
+</a>
+
+</div>
+
+</body>
+</html>

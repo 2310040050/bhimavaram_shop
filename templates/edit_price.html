@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Edit Price</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+<h1>Edit Pricing</h1>
+
+<form method="POST" class="project-form">
+
+<label>Product Type</label>
+
+<input type="text"
+name="product_type"
+value="{{ price.product_type }}"
+required>
+
+<label>Material</label>
+
+<input type="text"
+name="material"
+value="{{ price.material }}"
+required>
+
+<label>Material Cost</label>
+
+<input type="number"
+step="0.01"
+name="material_cost"
+value="{{ price.material_cost }}"
+required>
+
+<label>Fabrication Cost</label>
+
+<input type="number"
+step="0.01"
+name="fabrication_cost"
+value="{{ price.fabrication_cost }}"
+required>
+
+<label>Painting Cost</label>
+
+<input type="number"
+step="0.01"
+name="painting_cost"
+value="{{ price.painting_cost }}"
+required>
+
+<label>Installation Cost</label>
+
+<input type="number"
+step="0.01"
+name="installation_cost"
+value="{{ price.installation_cost }}"
+required>
+
+<button>
+
+Update Pricing
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html> 

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Dashboard{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+        <a href="{{ url_for('manage_projects') }}">📁 Projects</a>
+        <a href="{{ url_for('manage_testimonials') }}">⭐ Testimonials</a>
+        <a href="{{ url_for('manage_enquiries') }}">📩 Enquiries</a>
+        <a href="{{ url_for('manage_prices') }}">💰 Pricing Management</a>
+        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        {% if request.endpoint == "dashboard" %}
+
+            <h1>Dashboard</h1>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h2>Total Projects</h2>
+                    <h1>{{ total_projects }}</h1>
+
+                    <a href="{{ url_for('manage_projects') }}"
+                       class="add-btn">
+                        Manage
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h2>Testimonials</h2>
+                    <h1>{{ total_testimonials }}</h1>
+
+                    <a href="{{ url_for('manage_testimonials') }}"
+                       class="add-btn">
+                        Manage
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h2>Enquiries</h2>
+                    <h1>{{ total_enquiries }}</h1>
+
+                    <a href="{{ url_for('manage_enquiries') }}"
+                       class="add-btn">
+                        Manage
+                    </a>
+                </div>
+
+            </div>
+
+            <br><br>
+
+            <h2>Quick Actions</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h2>Add Project</h2>
+
+                    <a href="{{ url_for('add_project') }}"
+                       class="add-btn">
+                        + Add
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h2>Add Testimonial</h2>
+
+                    <a href="{{ url_for('add_testimonial') }}"
+                       class="add-btn">
+                        + Add
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h2>Logout</h2>
+
+                    <a href="{{ url_for('logout') }}"
+                       class="delete-btn">
+                        Logout
+                    </a>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</body>
+</html>

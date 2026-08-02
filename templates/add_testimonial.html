@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Testimonial</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+<h1>Add Testimonial</h1>
+
+<form method="POST" class="project-form">
+
+<label>Customer Name</label>
+<input type="text"
+name="customer_name"
+required>
+
+<label>Location</label>
+<input type="text"
+name="location"
+required>
+
+<label>Rating</label>
+
+<select name="rating" required>
+
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+
+</select>
+
+<label>Review</label>
+
+<textarea
+name="review"
+rows="6"
+required></textarea>
+
+<button type="submit">
+
+Add Testimonial
+
+</button>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('manage_testimonials') }}"
+class="back-btn">
+
+← Back
+
+</a>
+
+</div>
+
+</body>
+</html>
