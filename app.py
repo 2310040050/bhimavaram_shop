@@ -72,9 +72,9 @@ import os
 if Admin.query.count() == 0:
 
     admin = Admin(
-        username=os.getenv("ramu1988"),
+        username=os.getenv("ADMIN_USERNAME"),
         password=generate_password_hash(
-            os.getenv("malli2026")
+            os.getenv("ADMIN_PASSWORD")
         )
     )
 
